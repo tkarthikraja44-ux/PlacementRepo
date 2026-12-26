@@ -5,22 +5,15 @@ class String_pratices{
         Scanner sc = new Scanner(System.in);
 
         String name =sc.next();
-        String og = name;
 
-        String rev = "";
-        for(int i=name.length()-1;i>=0;i--){
-            rev +=name.charAt(i);
+        HashMap<Character,Integer> map = new HashMap<>();
+        char []c = name.toCharArray();
+        for(char ch:c){
+            map.put(ch,map.getOrDefault(ch,0)+1);
         }
-        System.out.print(rev);
-
-        if(og.equals(rev)){
-            System.out.print("YES");
+        for(Map.Entry<Character,Integer> entry:map.entrySet()){
+            System.out.println(entry.getKey()+":"+entry.getValue());
         }
-        else{
-            System.out.print("NOPE");
-        }
-
-        
 
     }
 }
